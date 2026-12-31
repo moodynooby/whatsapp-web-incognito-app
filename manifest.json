@@ -57,6 +57,16 @@
         "https://web.whatsapp.com/*"
       ],
       "js": [
+        "core/comms_worker_fix.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
         "shared/bundle_manifest.js",
         "core_injection.js"
       ],

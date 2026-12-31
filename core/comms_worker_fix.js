@@ -55,14 +55,11 @@
         return wrapped;
     }
 
-    var origDefine;
-    if (window.__d) {
-        window.__d = wrapDefine(window.__d);
-    } else {
-        Object.defineProperty(window, "__d", {
-            configurable: true,
-            get: function () { return origDefine; },
-            set: function (val) { origDefine = wrapDefine(val); }
-        });
-    }
+    // Always install the accessor: WhatsApp's loader can assign window.__d again, which would drop a plain wrapper.
+    var origDefine = window.__d ? wrapDefine(window.__d) : undefined;
+    Object.defineProperty(window, "__d", {
+        configurable: true,
+        get: function () { return origDefine; },
+        set: function (val) { origDefine = wrapDefine(val); }
+    });
 })();

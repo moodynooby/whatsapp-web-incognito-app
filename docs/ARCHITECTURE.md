@@ -34,6 +34,7 @@ Root `manifest.json` stays Firefox/Gecko-compatible (`background.scripts`); `scr
 
 - In Electron, `app/electron/preload.js` injects `page-hooks/native-ws.js` and `app/.build/critical.js` via `webFrame.executeJavaScript` at `document_start` directly into the main world. `webContents.executeJavaScript` awaits `did-stop-loading`, which is too late.
 - In extensions / GeckoView, `core_injection.js` reads `WAIBundleManifest` and sequentially awaits `MAIN_CRITICAL` (`core/ws_hook.js` followed by `core/comms_worker_fix.js`) before queueing `MAIN_REST` with `async = false`. Asserted by `A-critical` and `A-injection`.
+- `manifest.json` also declares `core/comms_worker_fix.js` as a `"world": "MAIN"` content script at `document_start`, because the `<script src>` injection can lose the race against WhatsApp's `__d` loader. The later injected copy exits early through its install guard and remains the fallback where `world` is unsupported (Firefox < 128).
 
 ### C2 — `contextIsolation: true`, and `sandbox: false` deliberately
 
